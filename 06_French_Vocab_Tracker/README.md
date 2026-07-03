@@ -1,6 +1,6 @@
 French Vocab Tracker
 
-A self-directed language learning tool built to support daily French reading practice — currently tracking vocabulary from Le Petit Prince, chapter by chapter.
+A  language learning tool built to support daily French reading practice! Currently tracking vocabulary from Le Petit Prince, chapter by chapter.
 
 Live demo: https://yousrafattal.github.io/engineering-portfolio/06_French_Vocab_Tracker/vocab_tracker_standalone.html
 
