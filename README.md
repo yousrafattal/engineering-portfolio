@@ -2,7 +2,7 @@
 
 Electrical Engineering student :]
 
-This repository documents electronics, embedded systems, and engineering projects completed during my free time, some coursework or research, and internship.
+This repository documents electronics, embedded systems, coding,  and engineering projects completed during my free time, some coursework or research, and internship.
 
 ## Areas of Interest
 
@@ -10,6 +10,7 @@ This repository documents electronics, embedded systems, and engineering project
 - Embedded Systems
 - Semiconductors
 - Nanotechnology
+- Coding (... to some  extent)
 
 ## Projects
 
