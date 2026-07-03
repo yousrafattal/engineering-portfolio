@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon vocabulaire — Le Petit Prince</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Literata:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #EFE6D3;
+  padding: 24px 16px 60px;
+}
+
+.vt-root {
+  --paper: #FAF3E7;
+  --paper-line: #D8C9AC;
+  --ink: #2B2620;
+  --ink-soft: #5C5347;
+  --teal: #1B4B4A;
+  --teal-deep: #123332;
+  --ochre: #C17817;
+  --azure: #2E6E8E;
+  --note: #FDECC8;
+  --note-edge: #E8C978;
+  --wrong: #B5473A;
+  --right: #3E7A4D;
+
+  font-family: 'Literata', serif;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 40px 44px 56px;
+  border-radius: 4px;
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.vt-eyebrow {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--azure);
+  margin-bottom: 6px;
+}
+.vt-title {
+  font-family: 'Fraunces', serif; font-weight: 600; font-size: 30px;
+  color: var(--teal-deep); margin: 0 0 4px; line-height: 1.15;
+}
+.vt-sub {
+  font-family: 'Caveat', cursive; font-size: 19px; color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
+.vt-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin-bottom: 20px;
+}
+.vt-stat {
+  background: rgba(255,255,255,0.55); border: 1px solid var(--paper-line);
+  border-radius: 4px; padding: 12px 14px;
+}
+.vt-stat-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px;
+}
+.vt-stat-value {
+  font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; color: var(--teal-deep);
+}
+
+.vt-divider {
+  display: flex; align-items: center; gap: 12px; margin: 30px 0 20px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal);
+}
+.vt-divider::before, .vt-divider::after { content: ''; flex: 1; height: 1px; background: var(--paper-line); }
+
+.vt-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.vt-btn {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.05em;
+  text-transform: uppercase; background: var(--teal-deep); color: var(--paper);
+  border: none; padding: 11px 18px; border-radius: 3px; cursor: pointer;
+}
+.vt-btn:hover { background: var(--teal); }
+.vt-btn.vt-secondary {
+  background: transparent; color: var(--teal-deep); border: 1px solid var(--teal-deep);
+}
+.vt-btn.vt-secondary:hover { background: rgba(27,75,74,0.06); }
+.vt-btn:disabled { opacity: 0.4; cursor: default; }
+
+.vt-add-form { display: none; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.vt-add-form.show { display: flex; }
+.vt-add-form input {
+  font-family: 'Literata', serif; font-size: 14px; padding: 9px 11px;
+  border: 1px solid var(--paper-line); border-radius: 3px; background: rgba(255,255,255,0.7); color: var(--ink);
+}
+.vt-add-form input:focus { outline: none; border-color: var(--azure); }
+.vt-add-fr { flex: 1; min-width: 140px; }
+.vt-add-en { flex: 1; min-width: 140px; }
+.vt-add-ch { width: 90px; }
+
+.vt-list { display: flex; flex-direction: column; gap: 6px; }
+.vt-chapter-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--azure); margin: 18px 0 8px;
+}
+.vt-word-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: rgba(255,255,255,0.5); border: 1px solid var(--paper-line);
+  border-radius: 3px; padding: 9px 13px; flex-wrap: wrap;
+}
+.vt-word-fr { font-weight: 500; color: var(--teal-deep); min-width: 130px; }
+.vt-word-en { color: var(--ink-soft); flex: 1; }
+.vt-badge {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.04em;
+  padding: 3px 8px; border-radius: 10px; text-transform: uppercase; white-space: nowrap;
+}
+.vt-badge.mastered { background: rgba(62,122,77,0.15); color: var(--right); }
+.vt-badge.learning { background: rgba(193,120,23,0.15); color: var(--ochre); }
+.vt-badge.new { background: rgba(46,110,142,0.12); color: var(--azure); }
+.vt-del {
+  background: none; border: none; color: var(--wrong); cursor: pointer; font-size: 16px;
+  line-height: 1; padding: 2px 4px; opacity: 0.5;
+}
+.vt-del:hover { opacity: 1; }
+
+.vt-flash {
+  display: none; text-align: center; padding: 30px 20px; background: rgba(255,255,255,0.55);
+  border: 1px solid var(--paper-line); border-radius: 6px; margin-top: 10px;
+}
+.vt-flash.show { display: block; }
+.vt-flash-progress { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); margin-bottom: 18px; }
+.vt-flash-word {
+  font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: var(--teal-deep);
+  cursor: pointer; min-height: 42px;
+}
+.vt-flash-hint { font-family: 'Caveat', cursive; font-size: 16px; color: var(--ink-soft); margin-top: 6px; }
+.vt-flash-answer { display: none; margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--paper-line); }
+.vt-flash-answer.show { display: block; }
+.vt-flash-btns { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.vt-know-btn, .vt-dontknow-btn {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase;
+  border: none; padding: 10px 18px; border-radius: 3px; cursor: pointer;
+}
+.vt-know-btn { background: rgba(62,122,77,0.15); color: var(--right); }
+.vt-know-btn:hover { background: rgba(62,122,77,0.25); }
+.vt-dontknow-btn { background: rgba(181,71,58,0.12); color: var(--wrong); }
+.vt-dontknow-btn:hover { background: rgba(181,71,58,0.2); }
+
+.vt-empty { font-size: 14px; color: var(--ink-soft); font-style: italic; padding: 10px 0; }
+.vt-file-input { display: none; }
+.vt-toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--teal-deep); color: var(--paper); font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; padding: 10px 18px; border-radius: 4px; opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.vt-toast.show { opacity: 1; }
+
+@media (max-width: 560px) {
+  .vt-root { padding: 26px 18px 40px; }
+  .vt-stats { grid-template-columns: 1fr 1fr; }
+  .vt-title { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="vt-root">
+  <div class="vt-eyebrow">Carnet de vocabulaire — Le Petit Prince</div>
+  <div class="vt-title">Mon vocabulaire</div>
+  <div class="vt-sub">tous les mots accumulés, chapitre par chapitre</div>
+
+  <div class="vt-stats">
+    <div class="vt-stat">
+      <div class="vt-stat-label">Total</div>
+      <div class="vt-stat-value" id="vt-stat-total">0</div>
+    </div>
+    <div class="vt-stat">
+      <div class="vt-stat-label">Maîtrisés</div>
+      <div class="vt-stat-value" id="vt-stat-mastered">0</div>
+    </div>
+    <div class="vt-stat">
+      <div class="vt-stat-label">À revoir</div>
+      <div class="vt-stat-value" id="vt-stat-learning">0</div>
+    </div>
+  </div>
+
+  <div class="vt-actions">
+    <button class="vt-btn" id="vt-quiz-btn">Réviser (flashcards)</button>
+    <button class="vt-btn vt-secondary" id="vt-add-btn">Ajouter un mot</button>
+    <button class="vt-btn vt-secondary" id="vt-export-btn">Sauvegarder (.json)</button>
+    <button class="vt-btn vt-secondary" id="vt-import-btn">Importer</button>
+    <input type="file" class="vt-file-input" id="vt-file-input" accept="application/json">
+  </div>
+
+  <div class="vt-add-form" id="vt-add-form">
+    <input class="vt-add-fr" id="vt-input-fr" placeholder="mot en français">
+    <input class="vt-add-en" id="vt-input-en" placeholder="traduction">
+    <input class="vt-add-ch" id="vt-input-ch" placeholder="chapitre" type="number" min="1">
+    <button class="vt-btn" id="vt-save-word">Ajouter</button>
+  </div>
+
+  <div class="vt-flash" id="vt-flash">
+    <div class="vt-flash-progress" id="vt-flash-progress"></div>
+    <div class="vt-flash-word" id="vt-flash-word"></div>
+    <div class="vt-flash-hint" id="vt-flash-hint">clique pour voir la traduction</div>
+    <div class="vt-flash-answer" id="vt-flash-answer">
+      <div class="vt-flash-word" id="vt-flash-en" style="font-size:22px; color: #C17817;"></div>
+      <div class="vt-flash-btns">
+        <button class="vt-dontknow-btn" id="vt-btn-dontknow">Je ne savais pas</button>
+        <button class="vt-know-btn" id="vt-btn-know">Je savais</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="vt-divider">Tous les mots</div>
+  <div class="vt-list" id="vt-list"></div>
+</div>
+
+<div class="vt-toast" id="vt-toast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'petit-prince-vocab';
+
+  const seedWords = [
+    ["avaler", "to swallow", 1], ["un fauve", "a wild beast", 1],
+    ["une proie", "prey", 1], ["mâcher", "to chew", 1],
+    ["digérer", "to digest", 1], ["un crayon", "a pencil / crayon", 1],
+    ["un chef-d'œuvre", "a masterpiece", 1], ["avoir peur", "to be afraid", 1],
+    ["conseiller", "to advise", 1], ["laisser de côté", "to set aside", 1],
+    ["décourager", "to discourage", 1], ["un métier", "a job / trade", 1],
+    ["piloter", "to pilot / fly", 1], ["égaré(e)", "lost / stray", 1],
+    ["compréhensif(ve)", "understanding (adj.)", 1],
+    ["se mettre à la portée de qn", "to bring oneself to someone's level", 1],
+    ["une panne", "a breakdown (car/engine)", 2], ["le désert", "the desert", 2],
+    ["un moteur", "an engine", 2], ["à peine", "barely", 2],
+    ["s'endormir", "to fall asleep", 2], ["un naufragé", "a shipwrecked person", 2],
+    ["un radeau", "a raft", 2], ["la foudre", "lightning", 2],
+    ["frotter", "to rub", 2], ["étonnement", "astonishment", 2],
+    ["oser", "to dare", 2], ["désobéir", "to disobey", 2],
+    ["un stylographe", "a fountain pen", 2], ["encombrant(e)", "cumbersome / bulky", 2],
+    ["un bélier", "a ram (male sheep)", 2], ["une caisse", "a box / crate", 2],
+    ["griffonner", "to scribble", 2], ["s'illuminer", "to light up", 2]
+  ];
+
+  let words = [];
+
+  function makeId() { return 'w' + Date.now() + Math.random().toString(36).slice(2, 7); }
+
+  function loadWords() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try { words = JSON.parse(raw); } catch (e) { words = null; }
+    }
+    if (!words || !words.length) {
+      words = seedWords.map(([fr, en, ch]) => ({
+        id: makeId(), fr, en, chapter: ch, correct: 0, wrong: 0
+      }));
+      persist();
+    }
+    render();
+  }
+
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('vt-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function masteryLevel(w) {
+    if (w.correct === 0 && w.wrong === 0) return 'new';
+    if (w.correct >= 3 && w.wrong === 0) return 'mastered';
+    if (w.correct > w.wrong && w.correct >= 2) return 'mastered';
+    return 'learning';
+  }
+
+  function render() {
+    const total = words.length;
+    const mastered = words.filter(w => masteryLevel(w) === 'mastered').length;
+    const learning = total - mastered;
+    document.getElementById('vt-stat-total').textContent = total;
+    document.getElementById('vt-stat-mastered').textContent = mastered;
+    document.getElementById('vt-stat-learning').textContent = learning;
+
+    const listEl = document.getElementById('vt-list');
+    listEl.innerHTML = '';
+
+    if (total === 0) {
+      listEl.innerHTML = '<div class="vt-empty">Aucun mot pour le moment. Ajoute-en un !</div>';
+      return;
+    }
+
+    const chapters = [...new Set(words.map(w => w.chapter))].sort((a, b) => a - b);
+    chapters.forEach(ch => {
+      const label = document.createElement('div');
+      label.className = 'vt-chapter-label';
+      label.textContent = 'Chapitre ' + ch;
+      listEl.appendChild(label);
+
+      words.filter(w => w.chapter === ch).forEach(w => {
+        const row = document.createElement('div');
+        row.className = 'vt-word-row';
+        const level = masteryLevel(w);
+        const levelLabel = level === 'mastered' ? 'maîtrisé' : level === 'new' ? 'nouveau' : 'à revoir';
+        row.innerHTML =
+          '<span class="vt-word-fr">' + w.fr + '</span>' +
+          '<span class="vt-word-en">' + w.en + '</span>' +
+          '<span class="vt-badge ' + level + '">' + levelLabel + '</span>';
+        const delBtn = document.createElement('button');
+        delBtn.className = 'vt-del';
+        delBtn.innerHTML = '&times;';
+        delBtn.addEventListener('click', () => deleteWord(w.id));
+        row.appendChild(delBtn);
+        listEl.appendChild(row);
+      });
+    });
+  }
+
+  function deleteWord(id) {
+    words = words.filter(w => w.id !== id);
+    persist();
+    render();
+  }
+
+  document.getElementById('vt-add-btn').addEventListener('click', () => {
+    document.getElementById('vt-add-form').classList.toggle('show');
+  });
+
+  document.getElementById('vt-save-word').addEventListener('click', () => {
+    const fr = document.getElementById('vt-input-fr').value.trim();
+    const en = document.getElementById('vt-input-en').value.trim();
+    const ch = parseInt(document.getElementById('vt-input-ch').value) || 1;
+    if (!fr || !en) return;
+    words.push({ id: makeId(), fr, en, chapter: ch, correct: 0, wrong: 0 });
+    persist();
+    document.getElementById('vt-input-fr').value = '';
+    document.getElementById('vt-input-en').value = '';
+    document.getElementById('vt-input-ch').value = '';
+    render();
+  });
+
+  document.getElementById('vt-export-btn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(words, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'petit-prince-vocab.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Fichier téléchargé');
+  });
+
+  document.getElementById('vt-import-btn').addEventListener('click', () => {
+    document.getElementById('vt-file-input').click();
+  });
+
+  document.getElementById('vt-file-input').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (Array.isArray(imported)) {
+          words = imported;
+          persist();
+          render();
+          toast('Vocabulaire importé');
+        } else {
+          toast('Fichier invalide');
+        }
+      } catch (err) {
+        toast('Erreur de lecture du fichier');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  let quizQueue = [];
+  let quizIndex = 0;
+
+  function buildQuizQueue() {
+    const weighted = [];
+    words.forEach(w => {
+      const level = masteryLevel(w);
+      const weight = level === 'mastered' ? 1 : level === 'learning' ? 3 : 2;
+      for (let i = 0; i < weight; i++) weighted.push(w);
+    });
+    for (let i = weighted.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [weighted[i], weighted[j]] = [weighted[j], weighted[i]];
+    }
+    return weighted.slice(0, 15);
+  }
+
+  function showFlashcard() {
+    if (quizIndex >= quizQueue.length) {
+      document.getElementById('vt-flash').classList.remove('show');
+      render();
+      return;
+    }
+    const w = quizQueue[quizIndex];
+    document.getElementById('vt-flash-progress').textContent = (quizIndex + 1) + ' / ' + quizQueue.length;
+    document.getElementById('vt-flash-word').textContent = w.fr;
+    document.getElementById('vt-flash-en').textContent = w.en;
+    document.getElementById('vt-flash-answer').classList.remove('show');
+    document.getElementById('vt-flash-hint').style.display = 'block';
+  }
+
+  document.getElementById('vt-quiz-btn').addEventListener('click', () => {
+    if (words.length === 0) return;
+    quizQueue = buildQuizQueue();
+    quizIndex = 0;
+    document.getElementById('vt-flash').classList.add('show');
+    showFlashcard();
+  });
+
+  document.getElementById('vt-flash-word').addEventListener('click', () => {
+    document.getElementById('vt-flash-answer').classList.add('show');
+    document.getElementById('vt-flash-hint').style.display = 'none';
+  });
+
+  document.getElementById('vt-btn-know').addEventListener('click', () => {
+    const w = quizQueue[quizIndex];
+    const target = words.find(x => x.id === w.id);
+    if (target) target.correct += 1;
+    persist();
+    quizIndex++;
+    showFlashcard();
+  });
+
+  document.getElementById('vt-btn-dontknow').addEventListener('click', () => {
+    const w = quizQueue[quizIndex];
+    const target = words.find(x => x.id === w.id);
+    if (target) target.wrong += 1;
+    persist();
+    quizIndex++;
+    showFlashcard();
+  });
+
+  loadWords();
+})();
+</script>
+</body>
+</html>
