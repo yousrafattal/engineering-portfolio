@@ -45,6 +45,9 @@ The antenna receives several radio stations at the same time. The receiver selec
 
 ## Main Components
 
+<details>
+<summary>Show component list</summary>
+
 | Component          | Purpose                                               |
 | ------------------ | ----------------------------------------------------- |
 | RDA5807FP          | Receives, selects, and processes FM radio signals     |
@@ -56,35 +59,40 @@ The antenna receives several radio stations at the same time. The receiver selec
 | Battery holder     | Powers the circuit                                    |
 | PCB                | Supports and connects all components                  |
 
+</details>
+
 ## Circuit Schematic
 
 <p align="center">
   <img src="schematics/FM%20circuit%20schematic.jpg" alt="FM radio circuit schematic" width="500">
 </p>
 
-This schematic closely matches the component values and five-button arrangement of the assembled PCB. However, its direct button connections differ from the I²C-only control method described 
+This schematic closely matches the component values and five-button arrangement of the assembled PCB. However, its direct button connections differ from the I²C-only control method described in the datasheet (see the open question below).
 
 ## How the Radio Works
 
-### 1. Receiving the signal
+<details>
+<summary>How the radio works, step by step (click to expand)</summary>
+
+#### 1. Receiving the signal
 
 FM broadcasts create electromagnetic waves in the air. These waves produce a very small changing electrical signal in the headphone cable.
 
 The antenna receives many stations simultaneously rather than only the selected station.
 
-### 2. Amplifying and selecting a station
+#### 2. Amplifying and selecting a station
 
 The signal enters the RDA5807FP through its FM input. An internal low-noise amplifier strengthens the weak signal.
 
 A frequency synthesizer and mixer then help select one station and shift it to a lower intermediate frequency that is easier to process.
 
-### 3. Using the crystal reference
+#### 3. Using the crystal reference
 
 The external crystal does not receive the station or oscillate at the broadcast frequency.
 
 Instead, it provides an accurate reference clock. The receiver uses this reference to generate the internal frequencies needed for tuning.
 
-### 4. Processing the signal digitally
+#### 4. Processing the signal digitally
 
 The receiver converts the signal into digital values using analog-to-digital converters.
 
@@ -97,53 +105,25 @@ Its internal digital signal processor then performs functions such as:
 * Volume processing
 * Automatic stereo-to-mono switching
 
-### 5. Producing audio
+#### 5. Producing audio
 
 Digital-to-analog converters change the processed audio back into left and right analog signals.
 
 These signals leave the chip through its audio outputs and drive the headphones.
 
+</details>
+
 ## Build and Testing
 
-I assembled the board by identifying and soldering the resistors, capacitors, crystal, buttons, headphone jack, battery connections, and other supplied components.
-
-After assembly, I inspected the solder joints, connected the batteries and headphones, and tested the controls.
-
-The radio powered on and successfully found FM stations using the seek buttons.
+I soldered all the components, inspected the joints, and tested the controls. The radio powered on and found FM stations with the seek buttons.
 
 ## Reception Troubleshooting
 
-Reception was initially weak indoors and often consisted mainly of noise.
-
-I tested the radio in different locations and changed the position of the headphone cable. Reception improved significantly near the balcony and outdoors.
-
-This showed that the circuit was functioning and that the main limitation was the antenna environment rather than a major assembly fault.
-
-The experiment demonstrated that reception depends on:
-
-* Antenna position and length
-* Distance from the transmitter
-* Walls and surrounding structures
-* Local interference
-* Signal strength
+Indoors, reception was weak and mostly noise. I tested different locations and moved the headphone cable around: reception improved a lot near the balcony and outdoors. So the circuit worked fine. The limitation was the antenna environment (position, walls, distance from the transmitter, interference), not an assembly fault.
 
 ## Technical Investigation
 
-The marking on the main IC was identified as approximately `RDA5807FP`.
-
-Reading its datasheet showed that the small chip contains many parts of a complete radio receiver, including:
-
-* A low-noise amplifier
-* A frequency synthesizer
-* A mixer
-* Programmable amplifiers
-* Analog-to-digital converters
-* A digital signal processor
-* A stereo decoder
-* Digital-to-analog converters
-* An internal voltage regulator
-
-This explained why the external PCB could remain relatively simple.
+The marking on the main IC was identified as approximately `RDA5807FP`. Its datasheet showed that this one small chip contains almost a complete radio: amplifier, synthesizer, mixer, converters, a digital signal processor and a stereo decoder. That explained why the PCB around it could stay so simple.
 
 ## Open Question: Button Control
 
@@ -151,7 +131,7 @@ The available RDA5807FP datasheet describes the chip as being controlled through
 
 However, this board uses direct power, volume, and station buttons without an obvious separate microcontroller.
 
-The exact control method used by this particular kit has not yet been confirmed. Possible explanations include a different chip revision, an undocumented operating mode, a compatible derivative, [...]
+The exact control method used by this particular kit has not yet been confirmed. Possible explanations include a different chip revision, an undocumented operating mode, or a compatible derivative chip.
 
 I have kept this as an open question rather than presenting an unsupported conclusion.
 
@@ -179,38 +159,21 @@ A PCB is already a system of components, connections, and signals. Inside one sm
 
 The project helped me understand:
 
-* How a wire can act as an antenna
-* Why the antenna receives several stations at once
-* How a receiver selects one station
-* What FM demodulation means
-* Why receivers use frequency conversion
+* How a wire can act as an antenna, and why it picks up many stations at once
+* How a receiver selects one station and demodulates it
 * How a crystal provides an accurate reference
-* How modern ICs replace many separate components
 * Why datasheets must be compared with the physical hardware
 * Why uncertain findings should be documented honestly
 
 ## Project Scope
 
-This was an educational kit rather than an original circuit or PCB design. I learnt through reverse engineering.
-
-My work involved:
-
-* Assembly
-* Soldering
-* Testing
-* Troubleshooting
-* Functional analysis
-* Datasheet research
-
-I did not design the receiver IC, circuit, or PCB.
+This was an educational kit, not my own circuit or PCB design. My work was the assembly, soldering, testing, troubleshooting and datasheet research, and learning by reverse engineering what was inside.
 
 ## Media
 
-* [Completed radio](photos/FM%20assembly%20vid.mp4)
+* [Completed radio (video)](photos/FM%20assembly%20vid.mp4)
 * [PCB front](photos/FM%20front.jpg)
 * [PCB back](photos/FM%20back.jpg)
-* [Testing setup](photos/testing-setup.jpg)
-* [PCB component layout](schematics/pcb-component-layout.jpg)
 
 ## References
 
