@@ -17,7 +17,7 @@ This repository documents electronics, embedded systems, coding, and engineering
 ## Projects
 
 ### Current
-- [Wearable Gesture-Recognition Glove](07_Gesture_Recognition_Glove/): team project and bachelor's thesis
+- [Sign Language Glove (static ASL handshapes)](07_Gesture_Recognition_Glove/): team project and bachelor's thesis
 - [AM/FM/SW Radio Receiver](08_AM_FM_SW_Radio_Receiver/): three-board radio built from bare copper at JHC
 - [E-Paper Shift Display](09_EPaper_Shift_Display/): ESP32 wall display for the JHC lab
 
