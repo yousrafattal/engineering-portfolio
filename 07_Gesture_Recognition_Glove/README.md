@@ -1,0 +1,121 @@
+# Wearable Gesture-Recognition Glove
+
+A glove that measures finger bending and hand orientation to recognise a small set of predefined hand gestures. Built as a team project for LUT's Engineering Project Work course, and the basis of my bachelor's thesis.
+
+**Status:** In progress (Prototype 2)
+
+**Project type:** Team project (3 people) and bachelor's thesis. I was responsible for the electronics design and integration.
+
+**Main parts:** 5 × Adafruit flex sensors, MPU6050 IMU, Seeed XIAO ESP32-S3, Arduino Nano RP2040 Connect
+
+**Skills:** Circuit design, KiCad, simulation, soldering, perfboard construction, microcontroller testing, I²C, debugging
+
+<!-- PHOTO: Prototype 1 glove (taped/stitched sensors, breadboard wiring) -->
+
+<!-- PHOTO: Prototype 2 glove (sensor pockets, stranded leads, perfboard + Nano) -->
+
+## Project Overview
+
+Each finger has a flex sensor whose resistance rises as the finger bends. An IMU on the back of the hand measures its tilt. A microcontroller reads all six sensors, and the goal is to calibrate those readings so that the same gesture gives the same "sensor fingerprint" every time.
+
+**What this project is not:** a sign-language translator. Sign languages are full languages that use motion, facial expression and much more than static hand shapes. This glove recognises a few predefined static gestures, and I want to be honest about that limit.
+
+## Key Outcomes
+
+* Designed and simulated a five-channel flex-sensor circuit in KiCad
+* Got the flex sensors and the IMU running together on a microcontroller
+* Diagnosed why Prototype 1 gave unreliable readings, and proved the sensors themselves were healthy
+* Rebuilt the circuit on soldered perfboard for Prototype 2: four channels became stable to within a few ADC counts
+* Measured readings matched the values predicted by the circuit calculation
+* Compared two controller architectures and documented the trade-offs
+
+## System Overview
+
+```mermaid
+flowchart LR
+    A["5 × flex sensors<br/>(one per finger)"] --> B["Voltage dividers"]
+    B --> C["Microcontroller ADC"]
+    D["IMU<br/>(hand orientation)"] --> C
+    C --> E["Calibration and<br/>normalisation"]
+    E --> F["Static gesture<br/>recognition"]
+    F -. later .-> G["Wireless output:<br/>text or speech"]
+```
+
+## The Sensing Circuit
+
+A flex sensor is a variable resistor, so each finger uses a simple voltage divider: the sensor and a fixed 10 kΩ resistor, with the microcontroller reading the voltage between them.
+
+I designed all five channels in KiCad and simulated one channel before building anything. With a nominal 25 kΩ sensor and a 3.3 V supply, the simulation gave about **0.94 V** at the ADC input, matching my hand calculation.
+
+<!-- PHOTO / SCREENSHOT: KiCad schematic of the five-channel divider -->
+
+## Prototype 1: When the Wiring Is the Problem
+
+Prototype 1 proved the concept: the XIAO ESP32-S3 read the flex sensors and the MPU6050 (found on I²C at address `0x68`) at the same time.
+
+But once more fingers were connected, readings became unstable. Channels jumped to `0` or `4095`, or drifted by hundreds of counts while the glove sat completely still.
+
+Instead of blaming the sensors, I disconnected each one and measured it directly with a multimeter:
+
+| Finger | Straight resistance |
+| ------ | ------------------- |
+| Thumb  | ~29 kΩ |
+| Index  | ~32 kΩ |
+| Middle | ~33 kΩ |
+| Ring   | ~30 kΩ |
+| Pinky  | ~27.7 kΩ |
+
+All five were healthy, and their resistance rose when bent. The problem was the chain of temporary connections: solid-core wire, Dupont adapters, breadboard rows and jumpers, all being pulled around by a moving hand. At one point a wire had simply slipped into the wrong breadboard row.
+
+This changed the question from *"why don't the sensors work?"* to *"how do you build a wearable sensing system that stays reliable?"*
+
+## Prototype 2: Building It to Last
+
+For the second glove, my teammate made fabric pockets to hold the sensors, and I rebuilt the electronics:
+
+* New sensors with **stranded wire** and **heat-shrink strain relief** at each joint
+* The breadboard replaced by a **soldered perfboard** with its own 3.3 V and ground rails
+* Fewer detachable connections between the glove and the electronics
+
+A perfboard lesson: on a breadboard, holes in a row are already connected. On perfboard, **nothing is connected unless you connect it**. A stray jumper once tied all five divider resistors together; measuring 2 kΩ to ground (five 10 kΩ resistors in parallel) gave it away.
+
+**Result:** with the Arduino Nano RP2040 Connect mounted on the perfboard, four channels held steady within a few ADC counts. The readings (~3080) matched the prediction for a ~30 kΩ sensor: about 2.48 V, or ~3070 on a 12-bit ADC.
+
+<!-- PHOTO: Perfboard with Nano RP2040 Connect -->
+
+## Two Controller Architectures
+
+| | XIAO ESP32-S3 + MPU6050 | Nano RP2040 Connect |
+| --- | --- | --- |
+| IMU | External board (4 extra wires) | Built in (LSM6DSOX) |
+| Size | Very compact | Larger |
+| Analog inputs | Five straightforward channels | Four standard (A0–A3); the fifth (A6) behaves differently |
+| Wireless | Wi-Fi and Bluetooth | Wi-Fi and Bluetooth |
+
+The Nano removes the external IMU wiring, but its fifth analog channel currently saturates at `4095`. My leading hypothesis is a lower input range on A6, not a broken sensor. Resolving this is the next hardware step.
+
+## Next Steps
+
+1. Solve the fifth-channel (A6) issue
+2. Bend-test each finger and check it returns to baseline
+3. Wear the glove and check that movement doesn't cause electrical noise
+4. Record straight and bent ranges and build the calibration procedure
+5. Record repeated gestures and check whether they produce consistent sensor vectors
+
+## Bachelor's Thesis
+
+My thesis grows out of this project: **Calibration and repeatability of flex sensors for a wearable gesture-recognition glove** (supervisor: Niko Nevaranta, LUT).
+
+It asks how the sensors can be calibrated into normalised bending measurements, how repeatable those measurements are across trials and wearing sessions, and whether calibration makes a small set of gestures easier to tell apart.
+
+## What I Learned
+
+* A circuit that works on paper can still fail because of its **connections**
+* Measure each part on its own before blaming it
+* Wearables need mechanical design (strain relief, wire routing) as much as electrical design
+* A prototype that "fails" is doing its job if it tells you what to fix
+* When predicted and measured values agree, you can start trusting your data
+
+## Project Scope
+
+This is a team course project. My teammate designed the glove's mechanical side, including the sensor pockets. I designed the sensing circuit, built and wired the electronics, tested the controllers, and am leading the calibration work for my thesis.
