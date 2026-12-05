@@ -1,6 +1,6 @@
-# Wearable Gesture-Recognition Glove
+# Sign Language Glove (static ASL handshapes)
 
-A glove that measures finger bending and hand orientation to recognise a small set of predefined hand gestures. Built as a team project for LUT's Engineering Project Work course, and the basis of my bachelor's thesis.
+A glove that measures finger bending and hand orientation to recognise a small set of static ASL handshapes. Built as a team project for LUT's Engineering Project Work course, and the basis of my bachelor's thesis.
 
 **Status:** In progress (Prototype 2)
 
@@ -104,9 +104,9 @@ The Nano removes the external IMU wiring, but its fifth analog channel currently
 
 ## Bachelor's Thesis
 
-My thesis grows out of this project: **Calibration and repeatability of flex sensors for a wearable gesture-recognition glove** (supervisor: Niko Nevaranta, LUT).
+My bachelor's thesis grows out of this project (supervisor: Niko Nevaranta, LUT). Its focus is **calibration across different hands**: everyone's hand and way of signing is different, so calibration brings each user's sensor readings onto a common scale, letting the glove match a set of finger values to a sign.
 
-It asks how the sensors can be calibrated into normalised bending measurements, how repeatable those measurements are across trials and wearing sessions, and whether calibration makes a small set of gestures easier to tell apart.
+Calibration only makes sense once the readings are reliable, so I'm currently working on that first. The final title will be set once the scope is settled.
 
 ## What I Learned
 
