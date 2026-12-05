@@ -2,6 +2,8 @@
 
 Electrical Engineering student at LUT University :]
 
+**👉 View the portfolio: [yousrafattal.github.io/engineering-portfolio](https://yousrafattal.github.io/engineering-portfolio/)**
+
 This repository documents electronics, embedded systems, coding, and engineering projects: some from my free time, some from coursework, my thesis, my internship, and my work at LUT's JHC Prototype Lab.
 
 ## Areas of Interest
