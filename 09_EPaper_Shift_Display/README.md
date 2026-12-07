@@ -1,6 +1,6 @@
 # E-Paper Shift Display
 
-A wall display for LUT's JHC Prototype Lab that shows which lab assistants are on shift and the day's tasks, pulled from the lab's shared schedule.
+A removable e-paper checklist for LUT's JHC Prototype Lab, so the day's tasks carry over from one shift to the next. It also shows which lab assistants are on shift, pulled from the lab's shared schedule.
 
 **Status:** In progress
 
@@ -14,9 +14,11 @@ A wall display for LUT's JHC Prototype Lab that shows which lab assistants are o
 
 ## Why I Built It
 
-At JHC, the assistants keep the shift schedule in a shared Google Sheet, and each shift has daily tasks to hand over to the next. In practice, people didn't always check, and the daily tasks weren't getting done properly.
+At JHC, every day of the week has its own checklist of tasks. But if I work the morning shift and someone comes after me, they can't see what I've finished and what I haven't, so the daily tasks weren't getting done.
 
-So: put the information where nobody can miss it, on the wall.
+So I proposed a display that holds the checklist: you can take it off the wall, carry it around, and press to check a task off. While we were at it, it also shows who's on shift, so our supervisor can see that at a glance instead of scanning the QR code on the wall.
+
+My supervisor liked the idea and asked me to find what we'd need, so I compared displays and parts across suppliers like Reichelt and DigiKey, looking for one big enough to read that wasn't too expensive. Along the way I learned that e-paper panels need a driver board.
 
 ## How It Works
 

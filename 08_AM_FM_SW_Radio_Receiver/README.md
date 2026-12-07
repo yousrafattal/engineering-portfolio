@@ -1,6 +1,6 @@
 # AM/FM/SW Radio Receiver
 
-A battery-powered multi-band radio built at LUT's JHC Prototype Lab, split across three PCBs: a power regulator, the receiver and an audio amplifier.
+A battery-powered multi-band radio built at LUT's JHC Prototype Lab, split across three PCBs: a power regulator, the receiver and an audio amplifier. JHC is planning a hands-on credit course where students build this radio from scratch; the wooden case is done, and I'm building the first electronics prototype so the course can later recreate it.
 
 **Status:** In progress (breadboard prototyping)
 
