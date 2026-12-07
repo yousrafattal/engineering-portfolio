@@ -77,7 +77,7 @@ For the second glove, my teammate made fabric pockets to hold the sensors, and I
 * The breadboard replaced by a **soldered perfboard** with its own 3.3 V and ground rails
 * Fewer detachable connections between the glove and the electronics
 
-<table><tr><td width="33%"><img src="photos/p2_sensor_heatshrink.jpg" alt="Stranded leads with heat-shrink strain relief"><br><sub>Stranded leads with heat-shrink strain relief</sub></td><td width="33%"><img src="photos/p2_first_pocket.jpg" alt="Testing the first sensor pocket"><br><sub>Testing the first sensor pocket</sub></td><td width="33%"><img src="photos/p1_nano_breadboard.jpg" alt="In between: the Nano on the glove, still on a breadboard"><br><sub>In between: the Nano on the glove, still on a breadboard</sub></td></tr></table>
+<table><tr><td width="50%"><img src="photos/p2_sensor_heatshrink.jpg" alt="Stranded leads with heat-shrink strain relief"><br><sub>Stranded leads with heat-shrink strain relief</sub></td><td width="50%"><img src="photos/p2_first_pocket.jpg" alt="Testing the first sensor pocket"><br><sub>Testing the first sensor pocket</sub></td></tr></table>
 
 A perfboard lesson: on a breadboard, holes in a row are already connected. On perfboard, **nothing is connected unless you connect it**. A stray jumper once tied all five divider resistors together; measuring 2 kΩ to ground (five 10 kΩ resistors in parallel) gave it away.
 
@@ -86,6 +86,11 @@ A perfboard lesson: on a breadboard, holes in a row are already connected. On pe
 <table><tr><td width="33%"><img src="photos/p2_perfboard_rails.jpg" alt="Perfboard with its own 3.3 V and ground rails"><br><sub>Perfboard with its own 3.3 V and ground rails</sub></td><td width="33%"><img src="photos/p2_perfboard_resistors.jpg" alt="The five 10 kΩ divider resistors going in"><br><sub>The five 10 kΩ divider resistors going in</sub></td><td width="33%"><img src="photos/p2_sensors_out.jpg" alt="Prototype 2 with the sensors pulled out of their pockets"><br><sub>Prototype 2 with the sensors pulled out of their pockets</sub></td></tr></table>
 
 ## Two Controller Architectures
+
+<p align="center">
+  <img src="photos/p1_nano_breadboard.jpg" alt="Prototype 1 glove with the Nano RP2040 Connect, still wired through a breadboard" width="400"><br>
+  <sub>Trying the Nano RP2040 Connect on the Prototype 1 glove, still wired through a breadboard</sub>
+</p>
 
 | | XIAO ESP32-S3 + MPU6050 | Nano RP2040 Connect |
 | --- | --- | --- |
