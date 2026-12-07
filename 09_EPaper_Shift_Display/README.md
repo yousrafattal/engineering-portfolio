@@ -39,8 +39,8 @@ The ESP32 connects to the lab Wi-Fi, reads the schedule, and draws who's on shif
 ## Progress
 
 * ✅ Display wired to the ESP32 and the first test image rendered
-* ✅ First layout drawn: lab header, who's on shift with times, and a daily checklist (test item)
-* ⬜ Reading the live schedule from the Google Sheet
+* ✅ Reading the live schedule from the Google Sheet
+* ✅ First layout drawn: lab header, who's on shift with times, and a daily checklist (test item), all pulled live from the Sheet
 * ⬜ Check-off for completed daily tasks
 * ⬜ Enclosure, cut on the lab's wood CNC
 
