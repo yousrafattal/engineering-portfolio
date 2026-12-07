@@ -40,15 +40,17 @@ flowchart LR
 
 ## Build
 
-<p align="center">
-  <img src="photos/board_bottom.jpg" alt="Solder side of the board" width="400">
-</p>
+I populated the board in stages, starting with the low components (resistors and capacitors) and the IC socket, then the regulator, MOSFET, diode and screw terminals, checking each part against the printed layout.
 
-I populated and soldered the board, then wired the level sensors out to the tank. That meant splicing wires: twisting and soldering the conductors, insulating each one with heat shrink, then shrinking another layer over the whole cable.
+<table><tr><td width="50%"><img src="photos/board_partial.jpg" alt="Low components and the IC socket first"><br><sub>Low components and the IC socket first</sub></td><td width="50%"><img src="photos/board_top.jpg" alt="Fully populated, next to the printed layout"><br><sub>Fully populated, next to the printed layout</sub></td></tr></table>
 
-<p align="center">
-  <img src="photos/splice.jpg" alt="Wire splice before insulation" width="400">
-</p>
+<table><tr><td width="50%"><img src="photos/board_bottom.jpg" alt="My solder side"><br><sub>My solder side</sub></td><td width="50%"><img src="photos/board_corrected.jpg" alt="After my supervisor's correction: he found an error in his own schematic and fixed it with jumper wires and bridged traces"><br><sub>After my supervisor's correction: he found an error in his own schematic and fixed it with jumper wires and bridged traces</sub></td></tr></table>
+
+Then I wired the level sensors out to the tank. That meant splicing wires: stripping and twisting the conductors together, soldering them, insulating each one with heat shrink, then shrinking another layer over the whole cable.
+
+<table><tr><td width="33%"><img src="photos/splice_stripped.jpg" alt="Stripped and twisted"><br><sub>Stripped and twisted</sub></td><td width="33%"><img src="photos/splice.jpg" alt="Twisted and wrapped, ready to solder"><br><sub>Twisted and wrapped, ready to solder</sub></td><td width="33%"><img src="photos/splice_soldered.jpg" alt="Soldered"><br><sub>Soldered</sub></td></tr></table>
+
+<table><tr><td width="50%"><img src="photos/splice_heatshrink.jpg" alt="Heat shrink on each conductor"><br><sub>Heat shrink on each conductor</sub></td><td width="50%"><img src="photos/cable_finished.jpg" alt="Finished cable, with an outer layer over the whole splice"><br><sub>Finished cable, with an outer layer over the whole splice</sub></td></tr></table>
 
 ## What I Learned
 
