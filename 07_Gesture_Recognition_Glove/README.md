@@ -10,7 +10,7 @@ A glove that measures finger bending and hand orientation to recognise a small s
 
 **Skills:** Circuit design, KiCad, simulation, soldering, perfboard construction, microcontroller testing, I²C, debugging
 
-<table><tr><td width="50%"><img src="photos/p2_glove.jpg" alt="Prototype 2: sensors in fabric pockets, Nano RP2040 Connect on a soldered perfboard"><br><sub>Prototype 2: sensors in fabric pockets, Nano RP2040 Connect on a soldered perfboard</sub></td><td width="50%"><img src="photos/p1_glove.jpg" alt="Prototype 1: stitched sensors, XIAO ESP32-S3 and breadboard wiring"><br><sub>Prototype 1: stitched sensors, XIAO ESP32-S3 and breadboard wiring</sub></td></tr></table>
+<table><tr><td width="50%"><img src="photos/p2-glove-v2.jpg" alt="Prototype 2: sensors in fabric pockets, Nano RP2040 Connect on a soldered perfboard"><br><sub>Prototype 2: sensors in fabric pockets, Nano RP2040 Connect on a soldered perfboard</sub></td><td width="50%"><img src="photos/p1-glove-v2.jpg" alt="Prototype 1: stitched sensors, XIAO ESP32-S3 and breadboard wiring"><br><sub>Prototype 1: stitched sensors, XIAO ESP32-S3 and breadboard wiring</sub></td></tr></table>
 
 ## Project Overview
 
@@ -53,7 +53,7 @@ Prototype 1 proved the concept: the XIAO ESP32-S3 read the flex sensors and the 
 
 But once more fingers were connected, readings became unstable. Channels jumped to `0` or `4095`, or drifted by hundreds of counts while the glove sat completely still.
 
-<table><tr><td width="33%"><img src="photos/p1_mpu6050.jpg" alt="MPU6050 IMU wired over I²C"><br><sub>MPU6050 IMU wired over I²C</sub></td><td width="33%"><img src="photos/p1_mpu6050_serial.jpg" alt="First IMU readings on the XIAO ESP32-S3"><br><sub>First IMU readings on the XIAO ESP32-S3</sub></td><td width="33%"><img src="photos/p1_unstable_readings.jpg" alt="The problem: thumb, ring and pinky stuck at 4095, index at 0"><br><sub>The problem: thumb, ring and pinky stuck at 4095, index at 0</sub></td></tr></table>
+<table><tr><td width="33%"><img src="photos/p1-mpu6050-v2.jpg" alt="MPU6050 IMU wired over I²C"><br><sub>MPU6050 IMU wired over I²C</sub></td><td width="33%"><img src="photos/p1-mpu6050_serial-v2.jpg" alt="First IMU readings on the XIAO ESP32-S3"><br><sub>First IMU readings on the XIAO ESP32-S3</sub></td><td width="33%"><img src="photos/p1-unstable_readings-v2.jpg" alt="The problem: thumb, ring and pinky stuck at 4095, index at 0"><br><sub>The problem: thumb, ring and pinky stuck at 4095, index at 0</sub></td></tr></table>
 
 Instead of blaming the sensors, I disconnected each one and measured it directly with a multimeter:
 
@@ -71,24 +71,24 @@ This changed the question from *"why don't the sensors work?"* to *"how do you b
 
 ## Prototype 2: Building It to Last
 
-For the second glove, my teammate made fabric pockets to hold the sensors, and I rebuilt the electronics:
+For the second glove, my teammate made fabric pockets to hold the sensors (first held on with double-sided tape, then fabric glue), and I rebuilt the electronics:
 
 * New sensors with **stranded wire** and **heat-shrink strain relief** at each joint
 * The breadboard replaced by a **soldered perfboard** with its own 3.3 V and ground rails
 * Fewer detachable connections between the glove and the electronics
 
-<table><tr><td width="50%"><img src="photos/p2_sensor_heatshrink.jpg" alt="Stranded leads with heat-shrink strain relief"><br><sub>Stranded leads with heat-shrink strain relief</sub></td><td width="50%"><img src="photos/p2_first_pocket.jpg" alt="Testing the first sensor pocket"><br><sub>Testing the first sensor pocket</sub></td></tr></table>
+<table><tr><td width="50%"><img src="photos/p2-sensor_heatshrink-v2.jpg" alt="Stranded leads with heat-shrink strain relief"><br><sub>Stranded leads with heat-shrink strain relief</sub></td><td width="50%"><img src="photos/p2-first_pocket-v2.jpg" alt="Early Prototype 2: the first pocket, held on with double-sided tape"><br><sub>Early Prototype 2: the first pocket, held on with double-sided tape before we switched to fabric glue</sub></td></tr></table>
 
 A perfboard lesson: on a breadboard, holes in a row are already connected. On perfboard, **nothing is connected unless you connect it**. A stray jumper once tied all five divider resistors together; measuring 2 kΩ to ground (five 10 kΩ resistors in parallel) gave it away.
 
 **Result:** with the Arduino Nano RP2040 Connect mounted on the perfboard, four channels held steady within a few ADC counts. The readings (~3080) matched the prediction for a ~30 kΩ sensor: about 2.48 V, or ~3070 on a 12-bit ADC.
 
-<table><tr><td width="33%"><img src="photos/p2_perfboard_rails.jpg" alt="Perfboard with its own 3.3 V and ground rails"><br><sub>Perfboard with its own 3.3 V and ground rails</sub></td><td width="33%"><img src="photos/p2_perfboard_resistors.jpg" alt="The five 10 kΩ divider resistors going in"><br><sub>The five 10 kΩ divider resistors going in</sub></td><td width="33%"><img src="photos/p2_sensors_out.jpg" alt="Prototype 2 with the sensors pulled out of their pockets"><br><sub>Prototype 2 with the sensors pulled out of their pockets</sub></td></tr></table>
+<table><tr><td width="33%"><img src="photos/p2-perfboard_rails-v2.jpg" alt="Perfboard with its own 3.3 V and ground rails"><br><sub>Perfboard with its own 3.3 V and ground rails</sub></td><td width="33%"><img src="photos/p2-perfboard_resistors-v2.jpg" alt="The five 10 kΩ divider resistors going in"><br><sub>The five 10 kΩ divider resistors going in</sub></td><td width="33%"><img src="photos/p2-sensors_out-v2.jpg" alt="Prototype 2 with the sensors pulled out of their pockets"><br><sub>Prototype 2 with the sensors pulled out of their pockets</sub></td></tr></table>
 
 ## Two Controller Architectures
 
 <p align="center">
-  <img src="photos/p1_nano_breadboard.jpg" alt="Prototype 1 glove with the Nano RP2040 Connect, still wired through a breadboard" width="400"><br>
+  <img src="photos/p1-nano_breadboard-v2.jpg" alt="Prototype 1 glove with the Nano RP2040 Connect, still wired through a breadboard" width="400"><br>
   <sub>Trying the Nano RP2040 Connect on the Prototype 1 glove, still wired through a breadboard</sub>
 </p>
 
