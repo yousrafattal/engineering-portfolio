@@ -10,7 +10,11 @@ A removable e-paper checklist for LUT's JHC Prototype Lab, so the day's tasks ca
 
 **Skills:** ESP32 programming, SPI displays, Wi-Fi, working with Google Sheets data
 
-<!-- PHOTO: The display on the wall / on the bench -->
+<p align="center">
+  <img src="photos/first_layout.jpg" alt="First layout on the e-paper display: who is on shift and the daily checklist" width="400">
+</p>
+
+<!-- PHOTO: finished display, once mounted -->
 
 ## Why I Built It
 
@@ -35,9 +39,9 @@ The ESP32 connects to the lab Wi-Fi, reads the schedule, and draws who's on shif
 ## Progress
 
 * ✅ Display wired to the ESP32 and the first test image rendered
-* <!-- update: reading the schedule from the Google Sheet -->
-* <!-- update: shift + daily task layout -->
+* ✅ First layout drawn: lab header, who's on shift with times, and a daily checklist (test item)
+* ⬜ Reading the live schedule from the Google Sheet
 * ⬜ Check-off for completed daily tasks
 * ⬜ Enclosure, cut on the lab's wood CNC
 
-<!-- PHOTO: First test image on the display -->
+<!-- PHOTO: next progress shot -->
