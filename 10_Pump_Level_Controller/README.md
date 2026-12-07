@@ -9,7 +9,7 @@ A microcontroller-based controller that switches a pump on and off between a hig
 **Skills:** PCB assembly, soldering, wire splicing, heat-shrink insulation, reading a schematic
 
 <p align="center">
-  <img src="photos/board_top.jpg" alt="Assembled pump controller board" width="400">
+  <img src="photos/enclosure.jpg" alt="Finished controller wired into its enclosure" width="400">
 </p>
 
 ## How It Works
@@ -32,7 +32,7 @@ flowchart LR
 | Component | Purpose |
 | --------- | ------- |
 | L7805 + capacitors | Steps the 12 V supply down to 5 V for the logic |
-| 28-pin microcontroller (socketed) | Reads the level sensors and controls the pump |
+| ATmega328P microcontroller (socketed) | Reads the level sensors and controls the pump |
 | IRLB8721 | Logic-level MOSFET that switches the pump |
 | 100 Ω and 10 kΩ resistors | Gate resistor, and a pull-down that keeps the pump off at power-up |
 | 1N4007 | Protects the circuit from the voltage spike when the pump motor turns off |
@@ -51,6 +51,8 @@ Then I wired the level sensors out to the tank. That meant splicing wires: strip
 <table><tr><td width="33%"><img src="photos/splice_stripped.jpg" alt="Stripped and twisted"><br><sub>Stripped and twisted</sub></td><td width="33%"><img src="photos/splice.jpg" alt="Twisted and wrapped, ready to solder"><br><sub>Twisted and wrapped, ready to solder</sub></td><td width="33%"><img src="photos/splice_soldered.jpg" alt="Soldered"><br><sub>Soldered</sub></td></tr></table>
 
 <table><tr><td width="50%"><img src="photos/splice_heatshrink.jpg" alt="Heat shrink on each conductor"><br><sub>Heat shrink on each conductor</sub></td><td width="50%"><img src="photos/cable_finished.jpg" alt="Finished cable, with an outer layer over the whole splice"><br><sub>Finished cable, with an outer layer over the whole splice</sub></td></tr></table>
+
+Finally, the board went into a sealed enclosure with cable glands for the sensor and pump cables.
 
 ## What I Learned
 
