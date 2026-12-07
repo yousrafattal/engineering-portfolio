@@ -10,7 +10,9 @@ A battery-powered multi-band radio built at LUT's JHC Prototype Lab, split acros
 
 **Skills:** PCB preparation, hand soldering, reflow soldering with solder paste, short-circuit inspection, breadboard prototyping
 
-<!-- PHOTO: The three milled PCBs (regulator, receiver, amplifier) -->
+<p align="center">
+  <img src="photos/boards_after_reflow.jpg" alt="The three boards after reflow: amplifier, receiver and regulator" width="400">
+</p>
 
 ## Project Overview
 
@@ -55,11 +57,17 @@ The boards were milled at JHC on the LPKF ProtoMat S104. I followed the whole mi
 
 Reflow soldering was new to me. Too much paste causes bridges between pins, too little leaves weak joints. Getting the amount right is most of the skill.
 
-<!-- PHOTO: Board under the microscope / after reflow -->
+<table><tr><td width="50%"><img src="photos/panel_drill_stand.jpg" alt="Milled panel on the drill stand"><br><sub>Milled panel on the drill stand</sub></td><td width="50%"><img src="photos/boards_in_hand.jpg" alt="Cut out and ready for parts"><br><sub>Cut out and ready for parts</sub></td></tr></table>
+
+<table><tr><td width="50%"><img src="photos/boards_before_reflow.jpg" alt="Before reflow: bare pads, headers soldered by hand"><br><sub>Before reflow: bare pads, headers soldered by hand</sub></td><td width="50%"><img src="photos/boards_after_reflow.jpg" alt="After reflow: Si4844, regulator and amplifier in place"><br><sub>After reflow: Si4844, regulator and amplifier in place</sub></td></tr></table>
 
 ## Current Stage
 
 Before the final assembly, I'm rebuilding the circuit on a breadboard to verify it works.
+
+<p align="center">
+  <img src="photos/breadboard_prototype.jpg" alt="Breadboard prototype with speaker, antenna and tuning potentiometer" width="400">
+</p>
 
 <!-- Update with results once the breadboard version plays -->
 
