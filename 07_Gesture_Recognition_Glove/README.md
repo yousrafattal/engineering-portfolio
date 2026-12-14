@@ -43,7 +43,7 @@ flowchart LR
 
 A flex sensor is a variable resistor, so each finger uses a simple voltage divider: the sensor and a fixed 10 kΩ resistor, with the microcontroller reading the voltage between them.
 
-I designed all five channels in KiCad and simulated one channel before building anything. With a nominal 25 kΩ sensor and a 3.3 V supply, the simulation gave about **0.94 V** at the ADC input, matching my hand calculation.
+I designed all five channels in KiCad and simulated one channel before building anything. In Prototype 1 the sensor sat on the supply side: with a nominal 25 kΩ sensor and a 3.3 V supply, that gives about **0.94 V** at the ADC input, falling as the finger bends. For Prototype 2 I flipped it (more below), which gives about **2.36 V**, rising with bending. In both cases the KiCad simulation matched my hand calculation.
 
 <!-- PHOTO / SCREENSHOT: KiCad schematic of the five-channel divider -->
 
@@ -65,7 +65,7 @@ Instead of blaming the sensors, I disconnected each one and measured it directly
 | Ring   | ~30 kΩ |
 | Pinky  | ~27.7 kΩ |
 
-All five were healthy, and their resistance rose when bent. The problem was the chain of temporary connections: solid-core wire, Dupont adapters, breadboard rows and jumpers, all being pulled around by a moving hand. At one point a wire had simply slipped into the wrong breadboard row.
+All five were healthy, and their resistance rose when bent. The problem had two parts. Electrically, it was the chain of temporary connections: solid-core wire, Dupont adapters, breadboard rows and jumpers, all being pulled around by a moving hand. At one point a wire had simply slipped into the wrong breadboard row. Mechanically, the sensors were held on by three stitched thread loops per finger, so they could shift and bend on their own between the loops instead of following the finger.
 
 This changed the question from *"why don't the sensors work?"* to *"how do you build a wearable sensing system that stays reliable?"*
 
@@ -76,12 +76,13 @@ For the second glove, my teammate made fabric pockets to hold the sensors (first
 * New sensors with **stranded wire** and **heat-shrink strain relief** at each joint
 * The breadboard replaced by a **soldered perfboard** with its own 3.3 V and ground rails
 * Fewer detachable connections between the glove and the electronics
+* The voltage divider **flipped**, with the sensor now on the ground side, so the voltage rises as the finger bends
 
 <table><tr><td width="50%"><img src="photos/p2-sensor_heatshrink-v2.jpg" alt="Stranded leads with heat-shrink strain relief"><br><sub>Stranded leads with heat-shrink strain relief</sub></td><td width="50%"><img src="photos/p2-first_pocket-v2.jpg" alt="Early Prototype 2: the first pocket, held on with double-sided tape"><br><sub>Early Prototype 2: the first pocket, held on with double-sided tape before we switched to fabric glue</sub></td></tr></table>
 
 A perfboard lesson: on a breadboard, holes in a row are already connected. On perfboard, **nothing is connected unless you connect it**. A stray jumper once tied all five divider resistors together; measuring 2 kΩ to ground (five 10 kΩ resistors in parallel) gave it away.
 
-**Result:** with the Arduino Nano RP2040 Connect mounted on the perfboard, four channels held steady within a few ADC counts. The readings (~3080) matched the prediction for a ~30 kΩ sensor: about 2.48 V, or ~3070 on a 12-bit ADC.
+**Result:** with the Arduino Nano RP2040 Connect mounted on the perfboard, four channels held steady within a few ADC counts. The readings (~3080) matched the prediction for a ~30 kΩ sensor in the flipped divider: about 2.48 V, or ~3070 on a 12-bit ADC. The Nano's built-in IMU also checked out: lying still, it measured about 1 g in total, which is just gravity, as it should be.
 
 <table><tr><td width="33%"><img src="photos/p2-perfboard_rails-v2.jpg" alt="Perfboard with its own 3.3 V and ground rails"><br><sub>Perfboard with its own 3.3 V and ground rails</sub></td><td width="33%"><img src="photos/p2-perfboard_resistors-v2.jpg" alt="The five 10 kΩ divider resistors going in"><br><sub>The five 10 kΩ divider resistors going in</sub></td><td width="33%"><img src="photos/p2-sensors_out-v2.jpg" alt="Prototype 2 with the sensors pulled out of their pockets"><br><sub>Prototype 2 with the sensors pulled out of their pockets</sub></td></tr></table>
 
@@ -125,4 +126,4 @@ Calibration only makes sense once the readings are reliable, so I'm currently wo
 
 ## Project Scope
 
-This is a team course project. My teammate designed the glove's mechanical side, including the sensor pockets. I designed the sensing circuit, built and wired the electronics, tested the controllers, and am leading the calibration work for my thesis.
+This is a three-person team course project. My teammate designed the glove's mechanical side and made the sensor pockets. I led the sensing-circuit design, did all the soldering, wiring and microcontroller programming, tested the controllers, and am leading the calibration work for my thesis.
