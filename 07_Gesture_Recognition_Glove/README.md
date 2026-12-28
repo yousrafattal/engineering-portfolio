@@ -2,7 +2,7 @@
 
 A glove that measures finger bending and hand orientation to recognise a small set of static ASL handshapes. Built as a team project for LUT's Engineering Project Work course, and the basis of my bachelor's thesis.
 
-**Status:** In progress, on Prototype 2
+**Status:** In progress, on Prototype 2. The circuit has gone from KiCad to breadboard to soldered perfboard; a custom PCB comes next.
 
 **Project type:** Team project (3 people) and bachelor's thesis. I was responsible for the electronics design and integration.
 
@@ -49,7 +49,7 @@ A flex sensor is a variable resistor, so each finger uses a simple voltage divid
 
 ---
 
-## Prototype 1: When the Wiring Is the Problem
+## Prototype 1: Proving the Concept
 
 **Blue-cuff glove · XIAO ESP32-S3 · external MPU6050 · breadboard**
 
@@ -128,6 +128,7 @@ The one problem left: the pinky channel saturates at `4095`. It's the Nano's fif
 3. Wear the glove and check that movement doesn't cause electrical noise
 4. Record straight and bent ranges and build the calibration procedure
 5. Record repeated gestures and check whether they produce consistent sensor vectors
+6. Design my own PCB in KiCad to replace the perfboard and simplify the wiring, then have it milled at the JHC lab or ordered
 
 ## Bachelor's Thesis
 
